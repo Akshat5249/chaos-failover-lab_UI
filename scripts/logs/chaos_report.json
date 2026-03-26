@@ -1,0 +1,23 @@
+{
+  "experiment_ts": "2026-03-26T18:10:39.716410+00:00",
+  "warmup_seconds": 15,
+  "write_interval": 0.2,
+  "failure_ts": "2026-03-26T18:10:39.252013+00:00",
+  "recovery_ts": "2026-03-26T18:10:39.699411+00:00",
+  "metrics": {
+    "rto_seconds": 0.225,
+    "rpo_seconds": 0.206,
+    "lost_transactions": 1,
+    "details": {
+      "total_writes_attempted": 75,
+      "total_writes_successful": 74,
+      "primary_last_write_id": 74,
+      "primary_last_write_ts": "2026-03-26 18:10:39.271749+00:00",
+      "replica_last_id": 73,
+      "replica_last_ts": "2026-03-26 18:10:39.065534+00:00",
+      "replica_total_rows": 73,
+      "failure_ts": "2026-03-26 18:10:39.474394+00:00",
+      "recovery_ts": "2026-03-26 18:10:39.699411+00:00"
+    }
+  }
+}

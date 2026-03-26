@@ -1,0 +1,534 @@
+{
+  "total_writes": 74,
+  "total_attempts": 75,
+  "first_write_ts": "2026-03-26 18:10:24.263584+00:00",
+  "last_write_ts": "2026-03-26 18:10:39.271749+00:00",
+  "failure_ts": "2026-03-26T18:10:39.474394+00:00",
+  "log": [
+    {
+      "seq": 1,
+      "id": 1,
+      "write_ts": "2026-03-26 18:10:24.263584+00:00",
+      "payload": "event-1",
+      "status": "ok"
+    },
+    {
+      "seq": 2,
+      "id": 2,
+      "write_ts": "2026-03-26 18:10:24.468863+00:00",
+      "payload": "event-2",
+      "status": "ok"
+    },
+    {
+      "seq": 3,
+      "id": 3,
+      "write_ts": "2026-03-26 18:10:24.671725+00:00",
+      "payload": "event-3",
+      "status": "ok"
+    },
+    {
+      "seq": 4,
+      "id": 4,
+      "write_ts": "2026-03-26 18:10:24.876237+00:00",
+      "payload": "event-4",
+      "status": "ok"
+    },
+    {
+      "seq": 5,
+      "id": 5,
+      "write_ts": "2026-03-26 18:10:25.081709+00:00",
+      "payload": "event-5",
+      "status": "ok"
+    },
+    {
+      "seq": 6,
+      "id": 6,
+      "write_ts": "2026-03-26 18:10:25.288465+00:00",
+      "payload": "event-6",
+      "status": "ok"
+    },
+    {
+      "seq": 7,
+      "id": 7,
+      "write_ts": "2026-03-26 18:10:25.495868+00:00",
+      "payload": "event-7",
+      "status": "ok"
+    },
+    {
+      "seq": 8,
+      "id": 8,
+      "write_ts": "2026-03-26 18:10:25.701358+00:00",
+      "payload": "event-8",
+      "status": "ok"
+    },
+    {
+      "seq": 9,
+      "id": 9,
+      "write_ts": "2026-03-26 18:10:25.907713+00:00",
+      "payload": "event-9",
+      "status": "ok"
+    },
+    {
+      "seq": 10,
+      "id": 10,
+      "write_ts": "2026-03-26 18:10:26.112521+00:00",
+      "payload": "event-10",
+      "status": "ok"
+    },
+    {
+      "seq": 11,
+      "id": 11,
+      "write_ts": "2026-03-26 18:10:26.318385+00:00",
+      "payload": "event-11",
+      "status": "ok"
+    },
+    {
+      "seq": 12,
+      "id": 12,
+      "write_ts": "2026-03-26 18:10:26.526346+00:00",
+      "payload": "event-12",
+      "status": "ok"
+    },
+    {
+      "seq": 13,
+      "id": 13,
+      "write_ts": "2026-03-26 18:10:26.738519+00:00",
+      "payload": "event-13",
+      "status": "ok"
+    },
+    {
+      "seq": 14,
+      "id": 14,
+      "write_ts": "2026-03-26 18:10:26.946057+00:00",
+      "payload": "event-14",
+      "status": "ok"
+    },
+    {
+      "seq": 15,
+      "id": 15,
+      "write_ts": "2026-03-26 18:10:27.153247+00:00",
+      "payload": "event-15",
+      "status": "ok"
+    },
+    {
+      "seq": 16,
+      "id": 16,
+      "write_ts": "2026-03-26 18:10:27.357240+00:00",
+      "payload": "event-16",
+      "status": "ok"
+    },
+    {
+      "seq": 17,
+      "id": 17,
+      "write_ts": "2026-03-26 18:10:27.561830+00:00",
+      "payload": "event-17",
+      "status": "ok"
+    },
+    {
+      "seq": 18,
+      "id": 18,
+      "write_ts": "2026-03-26 18:10:27.766866+00:00",
+      "payload": "event-18",
+      "status": "ok"
+    },
+    {
+      "seq": 19,
+      "id": 19,
+      "write_ts": "2026-03-26 18:10:27.970705+00:00",
+      "payload": "event-19",
+      "status": "ok"
+    },
+    {
+      "seq": 20,
+      "id": 20,
+      "write_ts": "2026-03-26 18:10:28.176895+00:00",
+      "payload": "event-20",
+      "status": "ok"
+    },
+    {
+      "seq": 21,
+      "id": 21,
+      "write_ts": "2026-03-26 18:10:28.381747+00:00",
+      "payload": "event-21",
+      "status": "ok"
+    },
+    {
+      "seq": 22,
+      "id": 22,
+      "write_ts": "2026-03-26 18:10:28.585265+00:00",
+      "payload": "event-22",
+      "status": "ok"
+    },
+    {
+      "seq": 23,
+      "id": 23,
+      "write_ts": "2026-03-26 18:10:28.792563+00:00",
+      "payload": "event-23",
+      "status": "ok"
+    },
+    {
+      "seq": 24,
+      "id": 24,
+      "write_ts": "2026-03-26 18:10:29.000235+00:00",
+      "payload": "event-24",
+      "status": "ok"
+    },
+    {
+      "seq": 25,
+      "id": 25,
+      "write_ts": "2026-03-26 18:10:29.205226+00:00",
+      "payload": "event-25",
+      "status": "ok"
+    },
+    {
+      "seq": 26,
+      "id": 26,
+      "write_ts": "2026-03-26 18:10:29.410207+00:00",
+      "payload": "event-26",
+      "status": "ok"
+    },
+    {
+      "seq": 27,
+      "id": 27,
+      "write_ts": "2026-03-26 18:10:29.612669+00:00",
+      "payload": "event-27",
+      "status": "ok"
+    },
+    {
+      "seq": 28,
+      "id": 28,
+      "write_ts": "2026-03-26 18:10:29.818813+00:00",
+      "payload": "event-28",
+      "status": "ok"
+    },
+    {
+      "seq": 29,
+      "id": 29,
+      "write_ts": "2026-03-26 18:10:30.026307+00:00",
+      "payload": "event-29",
+      "status": "ok"
+    },
+    {
+      "seq": 30,
+      "id": 30,
+      "write_ts": "2026-03-26 18:10:30.233520+00:00",
+      "payload": "event-30",
+      "status": "ok"
+    },
+    {
+      "seq": 31,
+      "id": 31,
+      "write_ts": "2026-03-26 18:10:30.438441+00:00",
+      "payload": "event-31",
+      "status": "ok"
+    },
+    {
+      "seq": 32,
+      "id": 32,
+      "write_ts": "2026-03-26 18:10:30.645172+00:00",
+      "payload": "event-32",
+      "status": "ok"
+    },
+    {
+      "seq": 33,
+      "id": 33,
+      "write_ts": "2026-03-26 18:10:30.850718+00:00",
+      "payload": "event-33",
+      "status": "ok"
+    },
+    {
+      "seq": 34,
+      "id": 34,
+      "write_ts": "2026-03-26 18:10:31.057037+00:00",
+      "payload": "event-34",
+      "status": "ok"
+    },
+    {
+      "seq": 35,
+      "id": 35,
+      "write_ts": "2026-03-26 18:10:31.260169+00:00",
+      "payload": "event-35",
+      "status": "ok"
+    },
+    {
+      "seq": 36,
+      "id": 36,
+      "write_ts": "2026-03-26 18:10:31.466458+00:00",
+      "payload": "event-36",
+      "status": "ok"
+    },
+    {
+      "seq": 37,
+      "id": 37,
+      "write_ts": "2026-03-26 18:10:31.671724+00:00",
+      "payload": "event-37",
+      "status": "ok"
+    },
+    {
+      "seq": 38,
+      "id": 38,
+      "write_ts": "2026-03-26 18:10:31.878200+00:00",
+      "payload": "event-38",
+      "status": "ok"
+    },
+    {
+      "seq": 39,
+      "id": 39,
+      "write_ts": "2026-03-26 18:10:32.085251+00:00",
+      "payload": "event-39",
+      "status": "ok"
+    },
+    {
+      "seq": 40,
+      "id": 40,
+      "write_ts": "2026-03-26 18:10:32.288417+00:00",
+      "payload": "event-40",
+      "status": "ok"
+    },
+    {
+      "seq": 41,
+      "id": 41,
+      "write_ts": "2026-03-26 18:10:32.495718+00:00",
+      "payload": "event-41",
+      "status": "ok"
+    },
+    {
+      "seq": 42,
+      "id": 42,
+      "write_ts": "2026-03-26 18:10:32.699147+00:00",
+      "payload": "event-42",
+      "status": "ok"
+    },
+    {
+      "seq": 43,
+      "id": 43,
+      "write_ts": "2026-03-26 18:10:32.903188+00:00",
+      "payload": "event-43",
+      "status": "ok"
+    },
+    {
+      "seq": 44,
+      "id": 44,
+      "write_ts": "2026-03-26 18:10:33.109514+00:00",
+      "payload": "event-44",
+      "status": "ok"
+    },
+    {
+      "seq": 45,
+      "id": 45,
+      "write_ts": "2026-03-26 18:10:33.316742+00:00",
+      "payload": "event-45",
+      "status": "ok"
+    },
+    {
+      "seq": 46,
+      "id": 46,
+      "write_ts": "2026-03-26 18:10:33.520146+00:00",
+      "payload": "event-46",
+      "status": "ok"
+    },
+    {
+      "seq": 47,
+      "id": 47,
+      "write_ts": "2026-03-26 18:10:33.724633+00:00",
+      "payload": "event-47",
+      "status": "ok"
+    },
+    {
+      "seq": 48,
+      "id": 48,
+      "write_ts": "2026-03-26 18:10:33.928404+00:00",
+      "payload": "event-48",
+      "status": "ok"
+    },
+    {
+      "seq": 49,
+      "id": 49,
+      "write_ts": "2026-03-26 18:10:34.132435+00:00",
+      "payload": "event-49",
+      "status": "ok"
+    },
+    {
+      "seq": 50,
+      "id": 50,
+      "write_ts": "2026-03-26 18:10:34.339086+00:00",
+      "payload": "event-50",
+      "status": "ok"
+    },
+    {
+      "seq": 51,
+      "id": 51,
+      "write_ts": "2026-03-26 18:10:34.542360+00:00",
+      "payload": "event-51",
+      "status": "ok"
+    },
+    {
+      "seq": 52,
+      "id": 52,
+      "write_ts": "2026-03-26 18:10:34.745519+00:00",
+      "payload": "event-52",
+      "status": "ok"
+    },
+    {
+      "seq": 53,
+      "id": 53,
+      "write_ts": "2026-03-26 18:10:34.949874+00:00",
+      "payload": "event-53",
+      "status": "ok"
+    },
+    {
+      "seq": 54,
+      "id": 54,
+      "write_ts": "2026-03-26 18:10:35.156098+00:00",
+      "payload": "event-54",
+      "status": "ok"
+    },
+    {
+      "seq": 55,
+      "id": 55,
+      "write_ts": "2026-03-26 18:10:35.363299+00:00",
+      "payload": "event-55",
+      "status": "ok"
+    },
+    {
+      "seq": 56,
+      "id": 56,
+      "write_ts": "2026-03-26 18:10:35.569736+00:00",
+      "payload": "event-56",
+      "status": "ok"
+    },
+    {
+      "seq": 57,
+      "id": 57,
+      "write_ts": "2026-03-26 18:10:35.774038+00:00",
+      "payload": "event-57",
+      "status": "ok"
+    },
+    {
+      "seq": 58,
+      "id": 58,
+      "write_ts": "2026-03-26 18:10:35.978289+00:00",
+      "payload": "event-58",
+      "status": "ok"
+    },
+    {
+      "seq": 59,
+      "id": 59,
+      "write_ts": "2026-03-26 18:10:36.184668+00:00",
+      "payload": "event-59",
+      "status": "ok"
+    },
+    {
+      "seq": 60,
+      "id": 60,
+      "write_ts": "2026-03-26 18:10:36.392206+00:00",
+      "payload": "event-60",
+      "status": "ok"
+    },
+    {
+      "seq": 61,
+      "id": 61,
+      "write_ts": "2026-03-26 18:10:36.597128+00:00",
+      "payload": "event-61",
+      "status": "ok"
+    },
+    {
+      "seq": 62,
+      "id": 62,
+      "write_ts": "2026-03-26 18:10:36.803551+00:00",
+      "payload": "event-62",
+      "status": "ok"
+    },
+    {
+      "seq": 63,
+      "id": 63,
+      "write_ts": "2026-03-26 18:10:37.010153+00:00",
+      "payload": "event-63",
+      "status": "ok"
+    },
+    {
+      "seq": 64,
+      "id": 64,
+      "write_ts": "2026-03-26 18:10:37.218113+00:00",
+      "payload": "event-64",
+      "status": "ok"
+    },
+    {
+      "seq": 65,
+      "id": 65,
+      "write_ts": "2026-03-26 18:10:37.424844+00:00",
+      "payload": "event-65",
+      "status": "ok"
+    },
+    {
+      "seq": 66,
+      "id": 66,
+      "write_ts": "2026-03-26 18:10:37.627063+00:00",
+      "payload": "event-66",
+      "status": "ok"
+    },
+    {
+      "seq": 67,
+      "id": 67,
+      "write_ts": "2026-03-26 18:10:37.831253+00:00",
+      "payload": "event-67",
+      "status": "ok"
+    },
+    {
+      "seq": 68,
+      "id": 68,
+      "write_ts": "2026-03-26 18:10:38.036976+00:00",
+      "payload": "event-68",
+      "status": "ok"
+    },
+    {
+      "seq": 69,
+      "id": 69,
+      "write_ts": "2026-03-26 18:10:38.240351+00:00",
+      "payload": "event-69",
+      "status": "ok"
+    },
+    {
+      "seq": 70,
+      "id": 70,
+      "write_ts": "2026-03-26 18:10:38.444499+00:00",
+      "payload": "event-70",
+      "status": "ok"
+    },
+    {
+      "seq": 71,
+      "id": 71,
+      "write_ts": "2026-03-26 18:10:38.649876+00:00",
+      "payload": "event-71",
+      "status": "ok"
+    },
+    {
+      "seq": 72,
+      "id": 72,
+      "write_ts": "2026-03-26 18:10:38.857671+00:00",
+      "payload": "event-72",
+      "status": "ok"
+    },
+    {
+      "seq": 73,
+      "id": 73,
+      "write_ts": "2026-03-26 18:10:39.065534+00:00",
+      "payload": "event-73",
+      "status": "ok"
+    },
+    {
+      "seq": 74,
+      "id": 74,
+      "write_ts": "2026-03-26 18:10:39.271749+00:00",
+      "payload": "event-74",
+      "status": "ok"
+    },
+    {
+      "seq": 75,
+      "write_ts": "2026-03-26T18:10:39.474137+00:00",
+      "payload": "event-75",
+      "status": "FAILED",
+      "error": "server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request."
+    }
+  ]
+}
