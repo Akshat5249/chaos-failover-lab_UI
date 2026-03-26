@@ -37,7 +37,8 @@ import psycopg2
 
 # Import our local modules
 from writer import run_writer, get_connection
-from metrics import compute_metrics, print_metrics
+from metrics import compute_metrics
+from logger import log_event, clear_events
 
 
 # =============================================================================
@@ -144,6 +145,7 @@ def verify_new_primary():
             row_id = cur.fetchone()[0]
         conn.close()
         print(f"  [chaos] ✓ Write successful on new primary (id={row_id})")
+        log_event("first_write_after_recovery", datetime.now(timezone.utc).isoformat(), row_id)
         return True
     except Exception as e:
         print(f"  [chaos] ✗ Write failed on new primary: {e}")
@@ -182,6 +184,7 @@ def run_chaos(warmup, interval, primary_container, replica_container):
     """Execute the full chaos experiment."""
 
     Path("logs").mkdir(exist_ok=True)
+    clear_events()
 
     # ------------------------------------------------------------------
     # STEP 1: Pre-flight checks
@@ -250,6 +253,7 @@ def run_chaos(warmup, interval, primary_container, replica_container):
 
     failure_ts = datetime.now(timezone.utc)
     docker_stop(primary_container)
+    log_event("primary_killed", failure_ts.isoformat())
     print(f"  [chaos] Primary killed at {failure_ts.isoformat()}")
 
     # Wait for the writer thread to detect the failure and exit
@@ -265,6 +269,7 @@ def run_chaos(warmup, interval, primary_container, replica_container):
     banner("STEP 4 — PROMOTING REPLICA")
 
     promote_replica(replica_container)
+    log_event("replica_promoted")
     recovery_ts = datetime.now(timezone.utc)
     print(f"  [chaos] Recovery timestamp: {recovery_ts.isoformat()}")
 
@@ -282,26 +287,20 @@ def run_chaos(warmup, interval, primary_container, replica_container):
     # ------------------------------------------------------------------
     banner("STEP 6 — CALCULATING METRICS")
 
-    # Load the log written by the writer thread
-    with open("logs/write_log.json") as f:
-        log_data = json.load(f)
-
-    # Override failure_ts if the writer didn't capture it
-    if not log_data.get("failure_ts"):
-        log_data["failure_ts"] = failure_ts.isoformat()
-        with open("logs/write_log.json", "w") as f:
-            json.dump(log_data, f, indent=2, default=str)
+    # Load the log written by the writer thread (optional for old code)
+    try:
+        with open("logs/write_log.json") as f:
+            log_data = json.load(f)
+    except:
+        pass
 
     results = compute_metrics(
-        log_data,
         replica_host=REPLICA_HOST,
         replica_port=REPLICA_PORT,
         dbname=DB_NAME,
         user=DB_USER,
-        password=DB_PASS,
-        recovery_ts=recovery_ts.isoformat(),
+        password=DB_PASS
     )
-    print_metrics(results)
 
     # Save full report
     report = {

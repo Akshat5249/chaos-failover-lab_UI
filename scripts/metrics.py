@@ -1,238 +1,145 @@
 #!/usr/bin/env python3
-"""
-=============================================================================
- Metrics — RTO & RPO Calculator
-=============================================================================
- This script connects to the replica (after failover) and computes:
-
-   RTO (Recovery Time Objective):
-     Time from primary failure → first successful write on the new primary.
-
-   RPO (Recovery Point Objective):
-     Data gap between the last write on the old primary and the last
-     replicated row available on the replica at failover time.
-
- It reads the writer's JSON log to find the failure timestamp, then queries
- the replica to find the latest replicated row.
-
- Usage:
-   python metrics.py [--log logs/write_log.json]
-                     [--replica-host localhost] [--replica-port 5433]
-=============================================================================
-"""
-
-import argparse
 import json
-import sys
-from datetime import datetime, timezone
-
 import psycopg2
+import argparse
+from datetime import datetime, timezone
+import os
 
+from logger import log_event
 
-# =============================================================================
-# Defaults
-# =============================================================================
+# Configuration
 DEFAULT_REPLICA_HOST = "localhost"
 DEFAULT_REPLICA_PORT = 5433
 DEFAULT_DB = "chaos_lab"
 DEFAULT_USER = "postgres"
 DEFAULT_PASSWORD = "postgres"
-DEFAULT_LOG = "logs/write_log.json"
-
-
-def load_write_log(path):
-    """Load the structured write log produced by writer.py."""
-    with open(path) as f:
-        return json.load(f)
-
+DEFAULT_EVENTS_LOG = "logs/events.json"
 
 def get_connection(host, port, dbname, user, password):
-    """Connect to PostgreSQL with basic retry."""
-    for attempt in range(1, 11):
+    for _ in range(10):
         try:
             conn = psycopg2.connect(
                 host=host, port=port, dbname=dbname,
-                user=user, password=password,
-                connect_timeout=5,
+                user=user, password=password, connect_timeout=5
             )
             conn.autocommit = True
             return conn
         except psycopg2.OperationalError:
-            import time
-            time.sleep(1)
-    raise RuntimeError(f"Cannot connect to {host}:{port}")
-
+            import time; time.sleep(1)
+    raise RuntimeError("Cannot connect to replica")
 
 def parse_ts(ts_str):
-    """Parse an ISO-8601 timestamp string into a timezone-aware datetime."""
-    if ts_str is None:
+    if not ts_str: return None
+    try:
+        # Handles typical ISO formats
+        dt = datetime.fromisoformat(str(ts_str).replace('Z', '+00:00'))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    except Exception:
         return None
-    # Handle various formats from psycopg2 and Python
-    ts_str = str(ts_str).strip()
-    for fmt in (
-        "%Y-%m-%dT%H:%M:%S.%f%z",
-        "%Y-%m-%dT%H:%M:%S%z",
-        "%Y-%m-%d %H:%M:%S.%f%z",
-        "%Y-%m-%d %H:%M:%S%z",
-        "%Y-%m-%d %H:%M:%S.%f",
-        "%Y-%m-%d %H:%M:%S",
-    ):
-        try:
-            dt = datetime.strptime(ts_str, fmt)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt
-        except ValueError:
-            continue
-    raise ValueError(f"Cannot parse timestamp: {ts_str}")
 
+def compute_metrics(replica_host, replica_port, dbname, user, password):
+    # 1. Query replica for its last primary write
+    try:
+        conn = get_connection(replica_host, replica_port, dbname, user, password)
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, write_ts FROM events WHERE source = 'primary' ORDER BY id DESC LIMIT 1;")
+            replica_row = cur.fetchone()
+        conn.close()
+        
+        if replica_row:
+            # log_event expects string timestamp 
+            log_event("last_replica_write", str(replica_row[1]), replica_row[0])
+    except Exception as e:
+        print(f"Error querying replica: {e}")
 
-def compute_metrics(log_data, replica_host, replica_port, dbname, user, password,
-                    recovery_ts=None):
-    """
-    Compute RTO and RPO metrics.
+    # 2. Read all events
+    events = []
+    if os.path.exists(DEFAULT_EVENTS_LOG):
+        with open(DEFAULT_EVENTS_LOG, "r") as f:
+            for line in f:
+                if line.strip():
+                    try:
+                        events.append(json.loads(line))
+                    except:
+                        pass
 
-    Args:
-        log_data:      dict from writer.py's JSON log
-        replica_host:  hostname of the replica (now promoted)
-        replica_port:  port of the replica
-        recovery_ts:   optional ISO string — time when the replica was promoted
-                       and became writable. If None, we query the replica for
-                       the earliest post-failover write.
+    first_write_after_recovery = None
+    write_failure_detected = None
+    last_primary_write = None
+    last_replica_write = None
 
-    Returns:
-        dict with rto_seconds, rpo_seconds, lost_transactions, and details
-    """
-    # ---- Extract key timestamps from the write log ----
-    failure_ts = parse_ts(log_data.get("failure_ts"))
-    last_write_ts = parse_ts(log_data.get("last_write_ts"))
+    timeline = []
+    for ev in events:
+        evt_name = ev.get("event")
+        ts = ev.get("timestamp")
+        row_id = ev.get("id")
+        
+        # Build timeline
+        timeline.append({"time": ts, "event": evt_name, "id": row_id})
 
-    ok_writes = [r for r in log_data.get("log", []) if r["status"] == "ok"]
-    failed_writes = [r for r in log_data.get("log", []) if r["status"] != "ok"]
+        if evt_name == "first_write_after_recovery":
+            first_write_after_recovery = ev
+        elif evt_name == "write_failure_detected":
+            write_failure_detected = ev
+        elif evt_name == "last_primary_write":
+            last_primary_write = ev
+        elif evt_name == "last_replica_write":
+            last_replica_write = ev
 
-    last_ok_id = ok_writes[-1]["id"] if ok_writes else None
+    # 3. Compute RTO
+    rto_seconds = None
+    if first_write_after_recovery and write_failure_detected:
+        t1 = parse_ts(first_write_after_recovery["timestamp"])
+        t2 = parse_ts(write_failure_detected["timestamp"])
+        if t1 and t2:
+            rto_seconds = max((t1 - t2).total_seconds(), 0)
 
-    # ---- Query the replica for the latest replicated row ----
-    conn = get_connection(replica_host, replica_port, dbname, user, password)
-    with conn.cursor() as cur:
-        # Last row on replica (from the primary's writes)
-        cur.execute(
-            "SELECT id, write_ts FROM events WHERE source = 'primary' "
-            "ORDER BY id DESC LIMIT 1;"
-        )
-        replica_row = cur.fetchone()
+    # 4. Compute RPO and Lost Transactions
+    rpo_seconds = None
+    lost_tx = 0
+    last_primary_id = None
+    last_replica_id = None
+    
+    if last_primary_write and last_replica_write:
+        t1 = parse_ts(last_primary_write["timestamp"])
+        t2 = parse_ts(last_replica_write["timestamp"])
+        if t1 and t2:
+            rpo_seconds = max((t1 - t2).total_seconds(), 0)
+            
+        last_primary_id = last_primary_write.get("id", 0)
+        last_replica_id = last_replica_write.get("id", 0)
+        if last_primary_id is not None and last_replica_id is not None:
+            lost_tx = max(last_primary_id - last_replica_id, 0)
 
-        # Total rows on replica
-        cur.execute("SELECT COUNT(*) FROM events WHERE source = 'primary';")
-        replica_count = cur.fetchone()[0]
-
-    conn.close()
-
-    replica_last_id = replica_row[0] if replica_row else None
-    replica_last_ts = parse_ts(replica_row[1]) if replica_row else None
-
-    # ---- Calculate RPO ----
-    # RPO = gap between last successful write on primary and last row on replica
-    if last_write_ts and replica_last_ts:
-        rpo_delta = last_write_ts - replica_last_ts
-        rpo_seconds = max(rpo_delta.total_seconds(), 0)
-    else:
-        rpo_seconds = None
-
-    lost_tx = (last_ok_id - replica_last_id) if (last_ok_id and replica_last_id) else 0
-
-    # ---- Calculate RTO ----
-    # RTO = time from failure to recovery (service restored on replica)
-    if recovery_ts:
-        recovery_dt = parse_ts(recovery_ts)
-    else:
-        # Fallback: use current time (caller should provide recovery_ts)
-        recovery_dt = datetime.now(timezone.utc)
-
-    if failure_ts:
-        rto_delta = recovery_dt - failure_ts
-        rto_seconds = max(rto_delta.total_seconds(), 0)
-    else:
-        rto_seconds = None
-
-    # ---- Build results ----
+    # 5. Output
     results = {
         "rto_seconds": round(rto_seconds, 3) if rto_seconds is not None else "N/A",
         "rpo_seconds": round(rpo_seconds, 3) if rpo_seconds is not None else "N/A",
         "lost_transactions": lost_tx,
-        "details": {
-            "total_writes_attempted": log_data.get("total_attempts", 0),
-            "total_writes_successful": log_data.get("total_writes", 0),
-            "primary_last_write_id": last_ok_id,
-            "primary_last_write_ts": str(last_write_ts) if last_write_ts else None,
-            "replica_last_id": replica_last_id,
-            "replica_last_ts": str(replica_last_ts) if replica_last_ts else None,
-            "replica_total_rows": replica_count,
-            "failure_ts": str(failure_ts) if failure_ts else None,
-            "recovery_ts": str(recovery_dt),
-        },
+        "last_primary_id": last_primary_id,
+        "last_replica_id": last_replica_id,
+        "timeline": timeline
     }
+    
+    with open("logs/metrics.json", "w") as f:
+        json.dump(results, f, indent=2)
+        
+    print(f"\\n[metrics] Computed Metrics:")
+    print(f"  RTO: {results['rto_seconds']} s")
+    print(f"  RPO: {results['rpo_seconds']} s")
+    print(f"  Lost Transactions: {lost_tx}")
+    
     return results
 
-
-def print_metrics(results):
-    """Pretty-print the metrics report."""
-    d = results["details"]
-    print()
-    print("=" * 65)
-    print("  CHAOS & FAILOVER LAB — METRICS REPORT")
-    print("=" * 65)
-    print()
-    print(f"  ┌─ RTO (Recovery Time Objective) ─────────────────────────┐")
-    print(f"  │  {results['rto_seconds']} seconds                       ")
-    print(f"  │  Failure at:  {d['failure_ts']}                         ")
-    print(f"  │  Recovery at: {d['recovery_ts']}                        ")
-    print(f"  └─────────────────────────────────────────────────────────┘")
-    print()
-    print(f"  ┌─ RPO (Recovery Point Objective) ────────────────────────┐")
-    print(f"  │  {results['rpo_seconds']} seconds                       ")
-    print(f"  │  Last write on primary (id):  {d['primary_last_write_id']}")
-    print(f"  │  Last row on replica   (id):  {d['replica_last_id']}    ")
-    print(f"  │  Lost transactions:           {results['lost_transactions']}")
-    print(f"  └─────────────────────────────────────────────────────────┘")
-    print()
-    print(f"  Total writes attempted:   {d['total_writes_attempted']}")
-    print(f"  Total writes successful:  {d['total_writes_successful']}")
-    print(f"  Rows on replica:          {d['replica_total_rows']}")
-    print()
-    print("=" * 65)
-    print()
-
-
-# =============================================================================
-# CLI entry point
-# =============================================================================
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Compute RTO/RPO metrics")
-    parser.add_argument("--log", default=DEFAULT_LOG,
-                        help="Path to writer JSON log")
+    parser = argparse.ArgumentParser(description="Compute RTO/RPO from structured events")
     parser.add_argument("--replica-host", default=DEFAULT_REPLICA_HOST)
     parser.add_argument("--replica-port", type=int, default=DEFAULT_REPLICA_PORT)
     parser.add_argument("--db", default=DEFAULT_DB)
     parser.add_argument("--user", default=DEFAULT_USER)
     parser.add_argument("--password", default=DEFAULT_PASSWORD)
-    parser.add_argument("--recovery-ts", default=None,
-                        help="ISO-8601 timestamp when replica was promoted")
     args = parser.parse_args()
-
-    log_data = load_write_log(args.log)
-    results = compute_metrics(
-        log_data,
-        replica_host=args.replica_host,
-        replica_port=args.replica_port,
-        dbname=args.db,
-        user=args.user,
-        password=args.password,
-        recovery_ts=args.recovery_ts,
-    )
-    print_metrics(results)
-
-    # Save results to JSON
-    with open("logs/metrics_report.json", "w") as f:
-        json.dump(results, f, indent=2, default=str)
-    print("  Report saved to logs/metrics_report.json")
+    
+    compute_metrics(args.replica_host, args.replica_port, args.db, args.user, args.password)

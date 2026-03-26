@@ -1,0 +1,4 @@
+psycopg2-binary>=2.9
+matplotlib>=3.7
+streamlit>=1.30.0
+pandas>=2.0.0

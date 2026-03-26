@@ -1,0 +1,22 @@
+{"timestamp": "2026-03-26T20:07:54.130636+00:00", "event": "first_write", "id": 1113}
+{"timestamp": "2026-03-26T20:07:54.130636+00:00", "event": "write_success", "id": 1113}
+{"timestamp": "2026-03-26T20:07:54.337499+00:00", "event": "write_success", "id": 1114}
+{"timestamp": "2026-03-26T20:07:54.542135+00:00", "event": "write_success", "id": 1115}
+{"timestamp": "2026-03-26T20:07:54.748683+00:00", "event": "write_success", "id": 1116}
+{"timestamp": "2026-03-26T20:07:54.951639+00:00", "event": "write_success", "id": 1117}
+{"timestamp": "2026-03-26T20:07:55.157298+00:00", "event": "write_success", "id": 1118}
+{"timestamp": "2026-03-26T20:07:55.362900+00:00", "event": "write_success", "id": 1119}
+{"timestamp": "2026-03-26T20:07:55.565974+00:00", "event": "write_success", "id": 1120}
+{"timestamp": "2026-03-26T20:07:55.773155+00:00", "event": "write_success", "id": 1121}
+{"timestamp": "2026-03-26T20:07:55.979673+00:00", "event": "write_success", "id": 1122}
+{"timestamp": "2026-03-26T20:07:56.184504+00:00", "event": "write_success", "id": 1123}
+{"timestamp": "2026-03-26T20:07:56.390875+00:00", "event": "write_success", "id": 1124}
+{"timestamp": "2026-03-26T20:07:56.597428+00:00", "event": "write_success", "id": 1125}
+{"timestamp": "2026-03-26T20:07:56.801666+00:00", "event": "write_success", "id": 1126}
+{"timestamp": "2026-03-26T20:07:57.007492+00:00", "event": "write_success", "id": 1127}
+{"timestamp": "2026-03-26T20:07:57.007492+00:00", "event": "last_primary_write", "id": 1127}
+{"timestamp": "2026-03-26T20:07:57.211658+00:00", "event": "write_failure_detected"}
+{"timestamp": "2026-03-26T20:07:57.126880+00:00", "event": "primary_killed"}
+{"timestamp": "2026-03-26T20:07:57.494785+00:00", "event": "replica_promoted"}
+{"timestamp": "2026-03-26T20:07:57.504103+00:00", "event": "first_write_after_recovery", "id": 101}
+{"timestamp": "2026-03-26 18:10:39.065534+00:00", "event": "last_replica_write", "id": 73}

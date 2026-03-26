@@ -1,0 +1,121 @@
+{
+  "total_writes": 15,
+  "total_attempts": 16,
+  "first_write_ts": "2026-03-26 20:07:54.130636+00:00",
+  "last_write_ts": "2026-03-26 20:07:57.007492+00:00",
+  "failure_ts": "2026-03-26T20:07:57.211658+00:00",
+  "log": [
+    {
+      "seq": 1,
+      "id": 1113,
+      "write_ts": "2026-03-26 20:07:54.130636+00:00",
+      "payload": "event-1",
+      "status": "ok"
+    },
+    {
+      "seq": 2,
+      "id": 1114,
+      "write_ts": "2026-03-26 20:07:54.337499+00:00",
+      "payload": "event-2",
+      "status": "ok"
+    },
+    {
+      "seq": 3,
+      "id": 1115,
+      "write_ts": "2026-03-26 20:07:54.542135+00:00",
+      "payload": "event-3",
+      "status": "ok"
+    },
+    {
+      "seq": 4,
+      "id": 1116,
+      "write_ts": "2026-03-26 20:07:54.748683+00:00",
+      "payload": "event-4",
+      "status": "ok"
+    },
+    {
+      "seq": 5,
+      "id": 1117,
+      "write_ts": "2026-03-26 20:07:54.951639+00:00",
+      "payload": "event-5",
+      "status": "ok"
+    },
+    {
+      "seq": 6,
+      "id": 1118,
+      "write_ts": "2026-03-26 20:07:55.157298+00:00",
+      "payload": "event-6",
+      "status": "ok"
+    },
+    {
+      "seq": 7,
+      "id": 1119,
+      "write_ts": "2026-03-26 20:07:55.362900+00:00",
+      "payload": "event-7",
+      "status": "ok"
+    },
+    {
+      "seq": 8,
+      "id": 1120,
+      "write_ts": "2026-03-26 20:07:55.565974+00:00",
+      "payload": "event-8",
+      "status": "ok"
+    },
+    {
+      "seq": 9,
+      "id": 1121,
+      "write_ts": "2026-03-26 20:07:55.773155+00:00",
+      "payload": "event-9",
+      "status": "ok"
+    },
+    {
+      "seq": 10,
+      "id": 1122,
+      "write_ts": "2026-03-26 20:07:55.979673+00:00",
+      "payload": "event-10",
+      "status": "ok"
+    },
+    {
+      "seq": 11,
+      "id": 1123,
+      "write_ts": "2026-03-26 20:07:56.184504+00:00",
+      "payload": "event-11",
+      "status": "ok"
+    },
+    {
+      "seq": 12,
+      "id": 1124,
+      "write_ts": "2026-03-26 20:07:56.390875+00:00",
+      "payload": "event-12",
+      "status": "ok"
+    },
+    {
+      "seq": 13,
+      "id": 1125,
+      "write_ts": "2026-03-26 20:07:56.597428+00:00",
+      "payload": "event-13",
+      "status": "ok"
+    },
+    {
+      "seq": 14,
+      "id": 1126,
+      "write_ts": "2026-03-26 20:07:56.801666+00:00",
+      "payload": "event-14",
+      "status": "ok"
+    },
+    {
+      "seq": 15,
+      "id": 1127,
+      "write_ts": "2026-03-26 20:07:57.007492+00:00",
+      "payload": "event-15",
+      "status": "ok"
+    },
+    {
+      "seq": 16,
+      "write_ts": "2026-03-26T20:07:57.211449+00:00",
+      "payload": "event-16",
+      "status": "FAILED",
+      "error": "server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request."
+    }
+  ]
+}

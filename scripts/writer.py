@@ -28,6 +28,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg2
+from logger import log_event
 
 # =============================================================================
 # Configuration defaults
@@ -103,6 +104,8 @@ def run_writer(
     write_log: list = []   # in-memory log of every write
     seq: int = 0           # monotonic sequence counter
     failure_ts: str | None = None
+    last_success_ts = None
+    last_success_id = None
 
     print(f"[writer] Connected to {host}:{port}/{dbname}")
     print(f"[writer] Writing every {interval}s — press Ctrl-C to stop\n")
@@ -127,6 +130,13 @@ def run_writer(
                         (now, payload),
                     )
                     row = cur.fetchone()
+                
+                if seq == 1:
+                    log_event("first_write", ts_iso, row[0])
+                
+                log_event("write_success", ts_iso, row[0])
+                last_success_ts = ts_iso
+                last_success_id = row[0]
 
                 record = {
                     "seq": seq,
@@ -141,6 +151,12 @@ def run_writer(
             except (psycopg2.OperationalError, psycopg2.InterfaceError) as e:
                 # Primary went down — record the failure moment
                 failure_ts = datetime.now(timezone.utc).isoformat()
+                
+                if last_success_ts:
+                    log_event("last_primary_write", last_success_ts, last_success_id)
+                    
+                log_event("write_failure_detected", failure_ts)
+                
                 record = {
                     "seq": seq,
                     "write_ts": ts_iso,
